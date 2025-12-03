@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jhun Lander Lustina</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Gradient Navbar */
+    .navbar {
+      background: linear-gradient(90deg, #4facfe, #00f2fe);
+    }
+    .navbar-brand, .nav-link {
+      color: white !important;
+      font-weight: 500;
+    }
+    .nav-link:hover {
+      color: #ffeb3b !important;
+    }
+
+    /* Body styling */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+      flex-direction: column; 
+      background: #f9f9f9;
+    }
+
+    .main {
+      display: flex;
+      flex: 1; 
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #273248;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 20px;
+    }
+
+    /* Profile picture */
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #3b455c;
+      margin-bottom: 20px;
+      border: 3px solid #60a5fa;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .sidebar button {
+      background: none;
+      border: none;
+      color: white;
+      padding: 15px;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+
+    .sidebar button:hover,
+    .sidebar button.active {
+      background: #3b82f6;
+    }
+
+    /* Main content */
+    .content {
+      flex: 1;
+      padding: 30px;
+      overflow-y: auto;
+      background: linear-gradient(135deg, #374151, #4b5563);
+      color: #f9fafb;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+      background: #1f2937;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #93c5fd;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Main Layout -->
+<div class="main">
+  <!-- Sidebar -->
+  <div class="sidebar">
+  <div class="profile-pic" style="background-image: url('lander.jpg');"></div>
+
+    <button class="tablink active" onclick="openSection(event, 'about')">About Me</button>
+    <button class="tablink" onclick="openSection(event, 'education')">Education</button>
+    <button class="tablink" onclick="openSection(event, 'experience')">Experience</button>
+    <button class="tablink" onclick="openSection(event, 'skills')">Skills</button>
+    <button class="tablink" onclick="openSection(event, 'projects')">Projects</button>
+    <button class="tablink" onclick="openSection(event, 'contact')">Contact</button>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <div id="about" class="section active">
+      <h1>About Me</h1>
+      <h2>Jhun Lander Lustina</h2>
+      <p>Hello! I am Jhun Lander Lustina, a passionate web developer with experience in building responsive and interactive websites.</p>
+    </div>
+
+    <div id="education" class="section">
+      <h1>Education</h1>
+      <strong>College</strong>
+      <p>Bachelor of Science in Information Technology<br>
+        Ilocos Sur Polytechnic State College (2023 - Present)</p>
+      <br>
+      <strong>High School</strong>
+      <p>Electrical Installation and Maintenance - SHS <br>
+        Tagudin National High School (2021 - 2023)</p>
+
+      <p>Junior High School<br>
+        Tagudin National High School (2017 - 2021)</p>
+      <br>
+      <p>Elementary<br>
+        Tagudin Central School (2011 - 2017)</p>
+      <br>
+    </div>
+
+    <div id="experience" class="section">
+      <h1>Experience</h1>
+      <p>Web Developer at ABC Company (2022 - Present)<br>
+         - Built and maintained client websites<br>
+         - Improved site performance and SEO</p>
+    </div>
+
+    <div id="skills" class="section">
+      <h1>Skills</h1>
+      <ul>
+        <li>HTML, CSS, JavaScript</li>
+        <li>PHP, MySQL, Laravel</li>
+        <li>React, Node.js</li>
+      </ul>
+    </div>
+
+    <div id="projects" class="section">
+      <h1>Projects</h1>
+      <ul>
+        <p>None</p>
+      </ul>
+    </div>
+
+    <div id="contact" class="section">
+      <h1>Contact</h1>
+      <p>Email: jhunlanderlustina15@gmail.com<br>
+        Facebook: Jhun Lander Lustina<br>
+         Phone: +63970 644 4192<br>
+         Github: hyperpen</p>
+        </p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function openSection(evt, sectionId) {
+    document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+    document.querySelectorAll('.tablink').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
+    evt.currentTarget.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
